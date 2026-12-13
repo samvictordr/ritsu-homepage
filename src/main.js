@@ -155,19 +155,20 @@ function story() {
       .fromTo(scr('stats'), { xPercent: 100 }, { xPercent: 0, duration: 0.6, ease: 'power3.inOut' }, 3.7)
       .fromTo(scr('home'), { xPercent: 0, filter: 'brightness(1)' }, { xPercent: -30, filter: 'brightness(.5)', duration: 0.6, ease: 'power3.inOut' }, 3.7);
     chapterIn(1, 3.9); railFill(1, 3.9, 6.3);
-    tl      .set(scr('insights'), { autoAlpha: 1 }, 5.9)
-      .fromTo(scr('insights'), { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power2.inOut' }, 5.9)
-      .to(scr('stats'), { yPercent: -40, duration: 0.6, ease: 'power2.inOut' }, 5.9);
+    // insights get the second half of the chapter, not the last frames of it
+    tl.set(scr('insights'), { autoAlpha: 1 }, 4.9)
+      .fromTo(scr('insights'), { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power2.inOut' }, 4.9)
+      .to(scr('stats'), { yPercent: -40, duration: 0.6, ease: 'power2.inOut' }, 4.9);
 
     // 03 Maps: tab switch, then the Memento page pushes and its art floods the stage
     tl.set(scr('maps'), { autoAlpha: 1 }, 6.55)
       .fromTo(scr('maps'), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none' }, 6.55)
       .set([scr('home'), scr('stats'), scr('insights')], { autoAlpha: 0 }, 6.85);
     chapterIn(2, 6.6); railFill(2, 6.6, 9.0);
-    tl.set(scr('beatmap'), { autoAlpha: 1 }, 7.1)
-      .fromTo(scr('beatmap'), { xPercent: 100 }, { xPercent: 0, duration: 0.6, ease: 'power3.inOut' }, 7.1)
-      .fromTo(scr('maps'), { xPercent: 0, filter: 'brightness(1)' }, { xPercent: -30, filter: 'brightness(.5)', duration: 0.6, ease: 'power3.inOut' }, 7.1)
-      .fromTo(art, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, 7.35)
+    tl.set(scr('beatmap'), { autoAlpha: 1 }, 7.7)
+      .fromTo(scr('beatmap'), { xPercent: 100 }, { xPercent: 0, duration: 0.6, ease: 'power3.inOut' }, 7.7)
+      .fromTo(scr('maps'), { xPercent: 0, filter: 'brightness(1)' }, { xPercent: -30, filter: 'brightness(.5)', duration: 0.6, ease: 'power3.inOut' }, 7.7)
+      .fromTo(art, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 1.0, ease: 'power2.out' }, 7.9)
       .to(art, { autoAlpha: 0, duration: 0.6 }, 8.9);
 
     // 04 Plays: the score sheet slides up, the grade lands behind the phone

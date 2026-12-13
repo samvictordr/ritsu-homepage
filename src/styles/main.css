@@ -250,7 +250,6 @@ ol, ul { list-style: none; }
 .hero__lede { font: 450 clamp(16px, 1.3vw, 19px)/1.45 var(--f-text); color: var(--ink-2); margin-bottom: 22px; text-wrap: pretty; }
 .hero__lede::first-line { color: var(--ink); }
 .hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero__note { position: absolute; right: var(--gutter); bottom: max(6vh, 32px); font: 500 13px/1.3 var(--f-text); color: var(--ink-3); }
 .hero__hit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 8; }
 .hero__circle, .hero__approach { position: absolute; left: -64px; top: -64px; width: 128px; height: 128px; border-radius: 50%; }
 .hero__circle { background: var(--violet); box-shadow: inset 0 0 0 6px #fff; display: grid; place-items: center; }
@@ -461,7 +460,6 @@ html:not(.js) .hero__hit { display: none; }
   .hero__lede { font-size: 15.5px; margin-bottom: 16px; }
   .hero__ctas { justify-content: center; }
   .hero__ctas .btn--glass { display: none; }
-  .hero__note { display: none; }
   .chapters { left: 20px; right: 20px; top: 76px; transform: none; width: auto; }
   .chapters__rail { margin-bottom: 18px; }
   .chapter { top: 21px; }
