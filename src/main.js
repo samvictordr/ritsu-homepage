@@ -29,13 +29,16 @@ let S = sizePhones();
 // ── nav ──────────────────────────────────────────────────────────────
 function nav() {
   const el = $('[data-nav]');
-  let last = scrollY;
+  // hides on the way down, comes back only after a deliberate scroll up,
+  // so trackpad jitter and slow scrolling never flicker it
+  let last = scrollY, up = 0;
   addEventListener('scroll', () => {
-    const y = scrollY;
-    el.classList.toggle('is-solid', y > 40);
-    el.classList.toggle('is-hidden', y > 400 && y > last + 2);
-    if (y < last - 2) el.classList.remove('is-hidden');
+    const y = scrollY, d = y - last;
     last = y;
+    el.classList.toggle('is-solid', y > 40);
+    if (y < 120) { el.classList.remove('is-hidden'); up = 0; return; }
+    if (d > 0) { up = 0; el.classList.add('is-hidden'); }
+    else if (d < 0 && (up -= d) > 48) el.classList.remove('is-hidden');
   }, { passive: true });
   for (const a of $$('.nav__links a')) {
     const sec = $(a.getAttribute('href'));

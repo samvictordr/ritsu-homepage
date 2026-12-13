@@ -272,6 +272,8 @@ html:not(.js) .hero__hit { display: none; }
 .story__grade { position: absolute; left: 62%; top: 52%; translate: -50% 0; font: 750 min(108vh, 66vw)/.74 var(--f-display); font-stretch: 120%; color: var(--lilac); opacity: 0; z-index: 1; letter-spacing: -.05em; }
 
 .chapters { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%); width: min(30vw, 420px); z-index: 5; opacity: 0; }
+/* the tour's layers sit over the hero while it's showing: keep them click-through */
+.chapters, .hero__float, .story__art, .story__grade, .phone-wrap { pointer-events: none; }
 .chapters__rail { display: flex; gap: 6px; margin-bottom: 28px; }
 .chapters__rail li { flex: 1; height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
 .chapters__rail span { display: block; height: 100%; background: var(--lime); transform-origin: 0 50%; transform: scaleX(0); }
