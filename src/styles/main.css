@@ -252,8 +252,9 @@ ol, ul { list-style: none; }
 .hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero__hit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 8; }
 .hero__circle, .hero__approach { position: absolute; left: -64px; top: -64px; width: 128px; height: 128px; border-radius: 50%; }
-.hero__circle { background: var(--violet); box-shadow: inset 0 0 0 6px #fff; display: grid; place-items: center; }
-.hero__circle span { font: 900 58px/1 var(--f-ritsu); color: #fff; }
+/* the app icon, cropped round like a hit circle */
+.hero__circle { background: #111113; overflow: hidden; }
+.hero__circle img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
 .hero__approach { box-shadow: inset 0 0 0 5px var(--lime); }
 .hero__judge { position: absolute; left: -100px; width: 200px; top: -40px; text-align: center; font: 800 56px/1 var(--f-display); font-stretch: 125%; color: var(--lime); opacity: 0; letter-spacing: -2px; }
 .js .hero__hit { display: block; }

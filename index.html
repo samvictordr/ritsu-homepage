@@ -21,6 +21,7 @@
   <link rel="icon" href="/icon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/img/app-icon-256.webp" as="image" type="image/webp">
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="/img/screen-home-440.webp 440w, /img/screen-home-780.webp 780w, /img/screen-home-1170.webp 1170w" imagesizes="(max-width: 820px) 60vw, 420px">
@@ -65,7 +66,7 @@
         <div class="hero" data-hero>
           <div class="hero__hit" aria-hidden="true" data-hit>
             <span class="hero__approach"></span>
-            <span class="hero__circle"><span>律</span></span>
+            <span class="hero__circle"><img src="/img/app-icon-256.webp" alt="" width="128" height="128" fetchpriority="high"></span>
             <span class="hero__judge">300</span>
           </div>
           <h1 class="hero__word" id="hero-title" data-word><span class="sr-only">ritsu!, the osu! companion for iPhone</span><span aria-hidden="true" class="hero__letters">ritsu!</span></h1>
