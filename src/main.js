@@ -20,7 +20,15 @@ if (reduce) document.documentElement.classList.add('rm');
 function sizePhones() {
   const vw = innerWidth, vh = innerHeight;
   const mobile = vw <= 820;
-  const story = mobile ? Math.min((vh * 0.62) / 868, (vw * 0.78) / 414) : Math.min((vh * 0.84) / 868, (vw * 0.3) / 414, 1);
+  // phones: a big device that may run off the bottom edge, captions sit over a fade.
+  // sized from the real visible height and the measured captions, so on any
+  // screen at least ~62% of the phone shows between the nav and the captions
+  let story;
+  if (mobile) {
+    const caps = $('[data-chapters]').offsetHeight || 190;
+    const room = Math.max(vh - 60 - caps - 28, 160);
+    story = Math.max(0.36, Math.min((vw * 0.8) / 414, room / (868 * 0.62)));
+  } else story = Math.min((vh * 0.84) / 868, (vw * 0.3) / 414, 1);
   $('[data-phone]').style.setProperty('--ps', story);
   return { story, mobile, vw, vh };
 }
@@ -81,12 +89,16 @@ function story() {
   const art = $('[data-art]'), grade = $('[data-grade]');
   const sheet = $('[data-sheet]');
   // hero geometry: phone sits low and tilted, the wordmark above it
+  // on phones the hero phone tucks just under the wordmark; in the tour it sits
+  // under the nav and the captions take the bottom of the screen
+  const heroScale = () => (S.mobile ? 1 : 0.94);
+  const heroTilt = () => (S.mobile ? 6 : 14);
   const heroY = () => {
     const H = 868 * S.story;
-    const top = S.mobile ? Math.max(innerHeight * 0.5, 400) : innerHeight * 0.36;
+    const top = S.mobile ? $('.hero__word').getBoundingClientRect().bottom + 12 : innerHeight * 0.36;
     return top + H / 2 - innerHeight / 2;
   };
-  const tourY = () => (S.mobile ? innerHeight * 0.15 : 0);
+  const tourY = () => (S.mobile ? 60 + (868 * S.story) / 2 - innerHeight / 2 : 0);
   const tourX = () => (S.mobile ? 0 : innerWidth * 0.12);
 
   // stacking: later screens on top
@@ -115,11 +127,11 @@ function story() {
     .fromTo('.hero__judge', { autoAlpha: 0, y: 6, scale: 0.8 }, { autoAlpha: 1, y: -18, scale: 1, duration: 0.3, ease: 'back.out(3)' }, 'hit')
     .to('.hero__judge', { autoAlpha: 0, y: -40, duration: 0.5, ease: 'power1.in' }, 'hit+=0.45')
     .fromTo(chars, { yPercent: 118, fontStretch: '62%', autoAlpha: 0 }, { yPercent: 0, fontStretch: '125%', autoAlpha: 1, duration: 1.25, stagger: 0.055 }, 'hit+=0.08')
-    .fromTo(wrap, { y: () => heroY() + innerHeight * 0.5, rotationX: 38, scale: 0.86 }, { y: heroY, rotationX: 14, scale: 0.94, duration: 1.6 }, 'hit+=0.25')
-    .fromTo(floats, { autoAlpha: 0, x: 0, y: () => S.vh * 0.5, rotation: 0, scale: 0.4 }, { autoAlpha: (i) => (S.mobile && i ? 0 : 1), x: (i) => floatPos()[i].x, y: (i) => floatPos()[i].y, rotation: (i) => floatPos()[i].rotation, scale: (i) => floatPos()[i].scale, duration: 1.5, stagger: 0.12 }, 'hit+=0.55')
+    .fromTo(wrap, { y: () => heroY() + innerHeight * 0.5, rotationX: 38, scale: 0.86 }, { y: heroY, rotationX: heroTilt, scale: heroScale, duration: 1.6 }, 'hit+=0.25')
+    .fromTo(floats, { autoAlpha: 0, x: 0, y: () => S.vh * 0.5, rotation: 0, scale: 0.4 }, { autoAlpha: () => (S.mobile ? 0 : 1), x: (i) => floatPos()[i].x, y: (i) => floatPos()[i].y, rotation: (i) => floatPos()[i].rotation, scale: (i) => floatPos()[i].scale, duration: 1.5, stagger: 0.12 }, 'hit+=0.55')
     .fromTo(meta, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 'hit+=0.7')
     .set(hit, { autoAlpha: 0 });
-  if (S.mobile) intro.set(fb, { autoAlpha: 0 });
+  if (S.mobile) intro.set(floats, { autoAlpha: 0 });
 
   // pointer parallax on the hero layers, only until the visitor scrolls
   const px = { x: 0, y: 0 };
@@ -139,9 +151,9 @@ function story() {
     tl.addLabel('start', 0)
       .fromTo(chars, { yPercent: 0, autoAlpha: 1 }, { yPercent: -60, autoAlpha: 0, stagger: { each: 0.04, from: 'center' }, duration: 0.9, ease: 'power2.in' }, 0)
       .fromTo(meta, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.5, ease: 'power1.in' }, 0)
-      .fromTo(floats, { x: (i) => floatPos()[i].x, y: (i) => floatPos()[i].y, autoAlpha: (i) => (S.mobile && i ? 0 : 1) },
+      .fromTo(floats, { x: (i) => floatPos()[i].x, y: (i) => floatPos()[i].y, autoAlpha: () => (S.mobile ? 0 : 1) },
         { x: (i) => floatPos()[i].x * 1.9, y: (i) => floatPos()[i].y - S.vh * 0.9, autoAlpha: 0, duration: 1.2, ease: 'power2.in' }, 0)
-      .fromTo(wrap, { y: heroY, x: 0, rotationX: 14, scale: 0.94 }, { y: tourY, x: tourX, rotationX: 0, scale: 1, duration: 1.4 }, 0.1)
+      .fromTo(wrap, { y: heroY, x: 0, rotationX: heroTilt, scale: heroScale }, { y: tourY, x: tourX, rotationX: 0, scale: 1, duration: 1.4 }, 0.1)
       .fromTo('[data-chapters]', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.1);
 
     const chapterIn = (i, at) => {
@@ -240,7 +252,9 @@ function wall() {
     (s) => trendSmall(s), (s) => overviewMedium(s), (s, i) => statSmall(s, METRICS[i % 6][0]),
     (s) => topPlayMedium(s), (s, i) => statSmall(s, METRICS[(i + 3) % 6][0]),
   ];
-  const ROWS = 6, PER = 11;
+  // phones with few cores get a lighter wall: fewer widgets in the 3D plane
+  const lite = S.mobile && (navigator.hardwareConcurrency || 8) <= 4;
+  const ROWS = S.mobile ? 5 : 6, PER = lite ? 6 : S.mobile ? 8 : 11;
   let n = 0;
   for (let r = 0; r < ROWS; r++) {
     const row = document.createElement('div');
@@ -296,7 +310,8 @@ function studio() {
       case 'overview': return `<div>${overviewMedium(s)}${label}</div>`;
       case 'topplay': return `<div>${topPlayMedium(s)}${label}</div>`;
       case 'trend': return `<div>${trendSmall(s)}${label}</div>`;
-      case 'stat': return `<div style="display:flex;gap:28px;align-items:center"><div>${statSmall(s, state.metric)}${label}</div><div class="studio__lock">${lockRect(s, state.metric)}${lockInline(s, state.metric)}</div></div>`;
+      // phones stack the Home Screen and Lock Screen versions, the stage is narrow
+      case 'stat': return `<div style="display:flex;gap:${S.mobile ? 18 : 28}px;align-items:center;flex-direction:${S.mobile ? 'column' : 'row'}"><div>${statSmall(s, state.metric)}${label}</div><div class="studio__lock">${lockRect(s, state.metric)}${lockInline(s, state.metric)}</div></div>`;
       case 'level': return `<div class="studio__lock" style="padding:22px">${levelCircular(s)}</div>`;
       default: return `<div>${dashboardLarge(s)}${label}</div>`;
     }
@@ -311,7 +326,7 @@ function studio() {
   const fit = () => {
     const inner = piece.firstElementChild;
     if (!inner) return;
-    const bw = stage.clientWidth * 0.84, bh = stage.clientHeight * 0.72;
+    const bw = stage.clientWidth * (S.mobile ? 0.9 : 0.84), bh = stage.clientHeight * (S.mobile ? 0.84 : 0.72);
     const k = Math.min(bw / inner.offsetWidth, bh / inner.offsetHeight, state.widget === 'level' ? 3.2 : 2.2);
     gsap.set(piece, { scale: k });
     return k;
@@ -501,6 +516,10 @@ function themes() {
   const sec = $('[data-themes]');
   const list = $('[data-tlist]');
   const wa = html(overviewMedium(SAMPLE)); wa.classList.add('look-theme'); $('[data-spec-a]').append(wa);
+  // narrow phones: shrink the medium widget to the column instead of cutting it off
+  const fitSpec = () => { wa.style.zoom = S.mobile ? Math.min(1, $('[data-spec]').clientWidth / 338) : ''; };
+  fitSpec();
+  new ResizeObserver(fitSpec).observe($('[data-spec]'));
   const wb = html(trendSmall(SAMPLE)); wb.classList.add('look-theme'); $('[data-spec-b]').append(wb);
   sec.style.transition = 'background-color .6s, ' + ['--canvas', '--canvas-raised', '--ink', '--ink-2', '--ink-3', '--ink-4', '--violet', '--violet-bright', '--lilac', '--on-violet', '--on-violet-muted', '--on-violet-accent', '--lime', '--lime-soft'].map((p) => `${p} .6s cubic-bezier(.2,0,0,1)`).join(', ');
   const hexes = $$('[data-hex]', sec);
@@ -677,4 +696,4 @@ addEventListener('resize', () => {
   S = sizePhones();
   ScrollTrigger.refresh();
 });
-document.fonts.ready.then(() => { fitNumbers(); ScrollTrigger.refresh(); });
+document.fonts.ready.then(() => { S = sizePhones(); fitNumbers(); ScrollTrigger.refresh(); });
