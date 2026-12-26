@@ -232,9 +232,10 @@ function story() {
 
 function reduceStory() {
   // same story, laid out: wordmark and phone, then each chapter with its screen
-  const shots = ['home', 'stats', 'beatmap', 'score'];
+  // whole paths, so the build can version each one
+  const shots = ['/img/screen-home-780.webp', '/img/screen-stats-780.webp', '/img/screen-beatmap-780.webp', '/img/screen-score-780.webp'];
   for (const [i, art] of $$('[data-ch]').entries()) {
-    const src = i === 3 ? '/img/screen-score-780.webp' : `/img/screen-${shots[i]}-780.webp`;
+    const src = shots[i];
     art.append(html(`<img class="chapter__shot" src="${src}" alt="" loading="lazy" width="390" height="844">`));
   }
 }
