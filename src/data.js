@@ -1,5 +1,5 @@
 // Everything here comes from the app: palettes from lib/ui/design/tokens.dart,
-// widget styles from ios/RitsuWidget/Views.swift, numbers from the 3.2
+// widget styles from ios/RitsuWidget/Views.swift, numbers from the 3.2.3
 // captures of a real profile. Nothing is invented for the page.
 
 export const PALETTES = [
@@ -30,27 +30,28 @@ export const LOOKS = {
   paper: { bg: '#F3EEE6', fg: '#1D1A22', muted: '#7A7280', accent: '#3B3644', positive: '#2F8A52', hairline: 'rgba(0,0,0,.08)', watermark: true },
 };
 
-/** the profile in the 3.2 captures. */
+/** the profile in the 3.2.3 captures. */
 export const ME = {
   username: 'sambodega',
   mode: 'osu!',
-  pp: 1119,
-  globalRank: 869603,
-  countryRank: 4040,
+  pp: 1182,
+  globalRank: 843458,
+  countryRank: 3904,
   country: 'IN',
-  accuracy: 95.12,
-  playcount: 2454,
-  level: 74,
-  levelProgress: 0.28,
-  playTime: [56, 5],
-  stamp: '1:31 PM',
+  accuracy: 95.36,
+  playcount: 2758,
+  level: 78,
+  levelProgress: 0.1,
+  playTime: [63, 34],
+  stamp: '2:18 PM',
   peakRank: 771727,
-  // shape of the rank line on the captured widgets: a bump, then drifting down.
-  rankHistory: [846100, 848900, 845200, 847800, 851900, 854300, 856900, 858400, 861200, 863900, 865100, 867800, 869603],
+  // shape of the rank line on the captured Home card: a long slow slide,
+  // then a sharp climb at the end.
+  rankHistory: [858400, 861200, 863900, 865100, 867800, 869603, 871200, 872900, 874100, 875300, 876000, 862000, 843458],
   topPlays: [
-    { title: 'Stay', artist: 'The Kid LAROI, Justin Bieber', version: 'Hard', stars: 3.3, pp: 46, acc: '98.00%', grade: 'S' },
-    { title: 'Sleepless Days', artist: '', version: "Tuffiii's Hard", stars: 3.42, pp: 46, acc: '', grade: 'S' },
-    { title: 'hate the way you love me (nightcore)', artist: '', version: 'hard', stars: 3.57, pp: 44, acc: '', grade: 'S' },
+    { title: 'New Genesis', artist: 'Ado', version: "Amateurre's Hard", stars: 3.44, pp: 48, acc: '96.53%', grade: 'S' },
+    { title: 'Ticking Away', artist: 'Grabbitz & bbno$', version: 'Hard', stars: 3.39, pp: 48, acc: '95.62%', grade: 'S' },
+    { title: 'HandClap', artist: 'Fitz and the Tantrums', version: '', stars: 3.23, pp: 47, acc: '96.56%', grade: 'S' },
   ],
 };
 

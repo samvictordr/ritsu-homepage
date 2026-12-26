@@ -54,10 +54,10 @@ function nav() {
   }
 }
 
-// the profile in the 3.2 captures, shaped as a widget Snapshot (hero only)
+// the profile in the 3.2.3 captures, shaped as a widget Snapshot (hero only)
 const MINE = {
   username: ME.username, mode: 'osu', pp: ME.pp, globalRank: ME.globalRank, countryRank: ME.countryRank, countryCode: ME.country,
-  accuracy: ME.accuracy, playcount: ME.playcount, playTime: '56h 5m', level: 74 + ME.levelProgress, ppDelta: 0, rankDelta: 0,
+  accuracy: ME.accuracy, playcount: ME.playcount, playTime: `${ME.playTime[0]}h ${ME.playTime[1]}m`, level: ME.level + ME.levelProgress, ppDelta: 0, rankDelta: 0,
   rankHistory: ME.rankHistory, topPlays: [], stamp: ME.stamp,
 };
 

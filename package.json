@@ -1,6 +1,6 @@
 {
   "name": "ritsu-homepage",
-  "version": "3.2.0",
+  "version": "3.2.3",
   "description": "Product website for ritsu!, the osu! companion for iPhone",
   "scripts": {
     "dev": "vite",
@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/samvictordr/ritsu-homepage#readme",
   "devDependencies": {
+    "marked": "^15.0.12",
     "vite": "^6.4.6"
   },
   "dependencies": {
