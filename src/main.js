@@ -643,8 +643,10 @@ function finale() {
   if (reduce) return;
 
   const sec = $('[data-finale]');
-  const mob = innerWidth <= 820;
-  gsap.fromTo('[data-fglyph]', { yPercent: mob ? 10 : -38 }, { yPercent: mob ? -12 : -62, ease: 'none', force3D: true, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+  // read the width on every refresh, not once: a window narrowed after load
+  // would keep the desktop drift and push the glyph out of the section.
+  const mob = () => innerWidth <= 820;
+  gsap.fromTo('[data-fglyph]', { yPercent: () => (mob() ? 10 : -38) }, { yPercent: () => (mob() ? -12 : -62), ease: 'none', force3D: true, scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   gsap.from('.finale__title span', { yPercent: 110, autoAlpha: 0, duration: 1.3, stagger: 0.12, ease: EMPH, scrollTrigger: { trigger: '.finale__title', start: 'top 80%', once: true } });
   gsap.from(['.finale__lede', '.finale__qr', '.finale__steps li', '.finale__small'], { y: 30, autoAlpha: 0, duration: 1, stagger: 0.06, ease: EMPH, scrollTrigger: { trigger: '.finale__lede', start: 'top 85%', once: true } });
 
